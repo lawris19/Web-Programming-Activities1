@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DROMNHS Notices</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 1. Splash / loading screen (shows first) -->
+  <section id="splash" class="screen" data-screen>
+    <h1 class="logo">MyApp</h1>
+    <div class="loader"></div>
+  </section>
+
+  <!-- 2. The website (shows after 2 seconds) -->
+  <div id="site" class="hidden" data-screen>
+    <header>
+      <img src="./images/dromnhs-logo.png" alt="DROMNHS logo" width="100" height="100">
+      <h1>DON RUFINO OLARTE MEMORIAL NATIONAL HIGH SCHOOL</h1>
+
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#deadlines">Deadlines</a></li>
+          <li><a href="#submit">Post a notice</a></li>
+          <li><a href="#" id="openLogin" class="login-link" data-goto="login">Log in</a></li>
+        </ul>
+      </nav>
+
+    </header>
+
+    <main>
+      <section id="deadlines">
+        <h2>Upcoming deadlines</h2>
+        <table>
+          <caption>Deadlines this month</caption>
+          <thead>
+            <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Enrolment ends</td><td>20 January</td></tr>
+            <tr><td>Programming contest registration</td><td>25 January</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <br>
+      <input id="search" type="search" placeholder="Search notices..." aria-label="Search notices">
+      <br><br>
+      <section id="notices" class="notices"></section>
+      <p id="noResults" class="hidden" style="text-align:center">No notices match your search.</p>
+
+      <section id="submit">
+        <h2>Post a notice</h2>
+        <form action="#" method="post">
+          <p>
+            <label for="title">Title</label><br>
+            <input type="text" id="title" name="title" required maxlength="100">
+          </p>
+          <p>
+            <label for="category">Category</label><br>
+            <select id="category" name="category">
+              <option value="academic">Academic</option>
+              <option value="event">Event</option>
+              <option value="general">General</option>
+            </select>
+          </p>
+          <p>
+            <label for="date">Date</label><br>
+            <input type="date" id="date" name="date">
+          </p>
+          <p>
+            <label for="message">Message</label><br>
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </p>
+          <p>
+            <label for="email">Your email</label><br>
+            <input type="email" id="email" name="email" required>
+          </p>
+          <button type="submit">Post notice</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>College of Computer Science, DMMMSU-SLUC</p>
+    </footer>
+  </div>
+
+  <!-- 3. Register -->
+  <section id="register" class="screen hidden" data-screen>
+    <form id="regForm" class="card">
+      <h2>Create account</h2>
+      <input name="name" placeholder="Name">
+      <input name="email" type="email" placeholder="Email">
+      <input name="password" type="password" placeholder="Password">
+      <input name="confirm" type="password" placeholder="Confirm password">
+      <button>Register</button>
+      <p id="regMsg" class="message"></p>
+      <a href="#" id="toLogin" data-goto="login">I have an account</a>
+      <a href="#" data-goto="site">Back to website</a>
+    </form>
+  </section>
+
+  <!-- 4. Login (opened from the "Log in" link in the nav) -->
+  <section id="login" class="screen hidden" data-screen>
+    <form id="logForm" class="card">
+      <h2>Log in</h2>
+      <input name="email" type="email" placeholder="Email">
+      <input name="password" type="password" placeholder="Password">
+      <button>Log in</button>
+      <p id="logMsg" class="message"></p>
+      <a href="#" id="toRegister" data-goto="register">Create an account</a>
+      <a href="#" data-goto="site">Back to website</a>
+    </form>
+  </section>
+
+  <!-- 5. Welcome (after a successful login) -->
+  <section id="welcome" class="screen hidden" data-screen>
+    <h2 id="welcomeText"></h2>
+    <button type="button" data-goto="site">Go to website</button>
+    <button id="logout" type="button" data-goto="login">Log out</button>
+  </section>
+
+  <button id="themeToggle" class="theme">Dark</button>
+
+  <script src="notices.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
