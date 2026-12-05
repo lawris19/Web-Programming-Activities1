@@ -109,9 +109,10 @@ img { max-width: 100%; height: auto; }
 #site { display: grid; gap: 16px; }
 
 /* ---------- Notices: styled like the login card ---------- */
+/* ---------- Notices: styled like the login card ---------- */
 .notices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* 3 columns -> 2 rows for 6 notices */
+  grid-template-columns: repeat(3, 1fr);
   gap: 30px;
 }
 
@@ -125,6 +126,13 @@ img { max-width: 100%; height: auto; }
   margin: 0;
   min-height: 220px;
   text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.notices .notice:hover {
+  box-shadow: 0 8px 24px rgba(11, 82, 38, 0.25);
+   border-top-color: var(--brand-dark);
+  background: var(--brand-soft);
 }
 
 .notices .notice h2 {
@@ -153,12 +161,13 @@ img { max-width: 100%; height: auto; }
   place-content: center; justify-items: center;
 }
 .logo { font-size: 3rem; margin: 0; }
-.loader {
-  width: 40px; height: 40px;
-  border: 4px solid var(--card);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+.splash-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.3);
+  animation: logoPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -374,3 +383,4 @@ header nav ul { justify-content: flex-end; }
   header nav, #deadlines { justify-self: start; }
   header nav ul { justify-content: flex-start; }
 }
+
